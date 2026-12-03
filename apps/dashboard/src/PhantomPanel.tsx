@@ -36,7 +36,9 @@ export function PhantomPanel() {
 
   useEffect(() => {
     void refresh();
-    const t = setInterval(() => void refresh(), 8000);
+    const t = setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, 30_000);
     return () => clearInterval(t);
   }, [refresh]);
 

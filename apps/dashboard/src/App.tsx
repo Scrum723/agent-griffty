@@ -75,7 +75,10 @@ export function App() {
 
   useEffect(() => {
     void refresh();
-    const t = setInterval(() => void refresh(), 8000);
+    // 30s, and only while the tab is visible: each poll is a full-world load on the server.
+    const t = setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, 30_000);
     return () => clearInterval(t);
   }, [refresh]);
 
