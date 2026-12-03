@@ -10,7 +10,8 @@ export async function runAutonomousWallets(options?: {
 }) {
   const store = openStore();
   const loop = options?.loop || process.argv.includes("--loop");
-  const intervalMs = options?.intervalMs || 15000;
+  // Each iteration is a full store load+save; keep >= 60s so a Firestore store is not hammered.
+  const intervalMs = Math.max(options?.intervalMs || 60_000, 60_000);
 
   console.log("===============================================================");
   console.log("⚡ Agent Griffty — Autonomous Wallet Runner (Phantom & Xaman) ⚡");
